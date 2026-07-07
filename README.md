@@ -101,6 +101,7 @@ conceptify/
 ##  Screenshots
 
 <img width="1916" height="933" alt="image" src="https://github.com/user-attachments/assets/1962ef1f-c6f8-4f02-a6aa-0baf4d60b207" />
+<img width="1907" height="923" alt="image" src="https://github.com/user-attachments/assets/f76e6ac5-58b6-4cec-bcac-284046375b5e" />
 
 
 ---
