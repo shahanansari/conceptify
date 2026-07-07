@@ -1,4 +1,4 @@
-# ⚡ Conceptify — Visual Learning Platform
+ Conceptify — Visual Learning Platform
 
 > **Turn any technical topic into an interactive visual experience.**
 
@@ -8,19 +8,19 @@ Conceptify transforms dense, text-heavy technical concepts into animated, intera
 
 ---
 
-## 🎯 The Problem
+##  The Problem
 
 Learning platforms like TryHackMe, documentation sites, and tutorials rely heavily on walls of text. For technical topics like networking, algorithms, or cryptography — this makes learning slow and unintuitive.
 
 **Conceptify solves this by replacing text with:**
-- 🖼️ Animated SVG diagrams that build step-by-step
-- 🎮 Clickable, explorable nodes with detailed explanations
-- 🤖 An AI tutor that answers questions in context
-- 📖 Progressive step cards that guide you through each concept
+-  Animated SVG diagrams that build step-by-step
+-  Clickable, explorable nodes with detailed explanations
+-  An AI tutor that answers questions in context
+-  Progressive step cards that guide you through each concept
 
 ---
 
-## ✨ Features
+##  Features
 
 | Feature | Description |
 |---|---|
@@ -34,22 +34,22 @@ Learning platforms like TryHackMe, documentation sites, and tutorials rely heavi
 
 ---
 
-## 📚 Topics Available
+##  Topics Available
 
 | Topic | Category | Steps |
 |---|---|---|
-| 🌐 How DNS Works | Networking | 6 |
-| 🔗 How HTTP Works | Web Dev | 6 |
-| 🔄 What is Recursion? | Programming | 5 |
-| ⛓️ How Blockchain Works | Technology | 5 |
-| 🤖 How Machine Learning Works | AI & ML | 5 |
-| 🌿 How Git Works | DevOps | 5 |
-| 🔌 What is an API? | Web Dev | 5 |
-| 🔐 Public Key Cryptography | Security | 5 |
+|  How DNS Works | Networking | 6 |
+|  How HTTP Works | Web Dev | 6 |
+|  What is Recursion? | Programming | 5 |
+|  How Blockchain Works | Technology | 5 |
+|  How Machine Learning Works | AI & ML | 5 |
+|  How Git Works | DevOps | 5 |
+|  What is an API? | Web Dev | 5 |
+|  Public Key Cryptography | Security | 5 |
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **HTML5** — Semantic structure
 - **Vanilla CSS3** — Full design system (glassmorphism, animations, CSS variables)
@@ -60,7 +60,7 @@ Learning platforms like TryHackMe, documentation sites, and tutorials rely heavi
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ```bash
 # Clone the repo
@@ -76,7 +76,7 @@ No installation, no server, no dependencies. Works entirely offline.
 
 ---
 
-## 🗺️ App Structure
+##  App Structure
 
 ```
 conceptify/
@@ -87,7 +87,7 @@ conceptify/
 
 ---
 
-## 🔮 Roadmap
+##  Roadmap
 
 - [ ] Real AI integration (Gemini API) for truly any topic on demand
 - [ ] User progress persistence via localStorage
@@ -98,13 +98,14 @@ conceptify/
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
-*(Add screenshots here after deployment)*
+<img width="1916" height="933" alt="image" src="https://github.com/user-attachments/assets/1962ef1f-c6f8-4f02-a6aa-0baf4d60b207" />
+
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 This project is actively in development. Feel free to:
 - Open an issue to suggest a new topic
@@ -113,17 +114,17 @@ This project is actively in development. Feel free to:
 
 ---
 
-## 👤 Author
+##  Author
 
 **Shahan Ansari**
 - GitHub: [@shahanansari](https://github.com/shahanansari)
 
 ---
 
-## 📄 License
+## License
 
 MIT License — free to use, modify, and distribute.
 
 ---
 
-*Built with ⚡ and a belief that learning should be visual.*
+Built with a belief that learning should be visually interactive.
