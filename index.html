@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conceptify — Turn any technical topic into an interactive visual learning experience with animated diagrams and AI-powered explanations.">
+  <title>Conceptify — Visual Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════════════════════════════
+       HOME SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="home-screen">
+
+    <nav class="home-nav">
+      <div class="nav-brand">
+        <div class="brand-icon">⚡</div>
+        <span class="brand-name">Conceptify</span>
+      </div>
+      <div class="nav-search-wrap">
+        <div class="search-box" id="nav-search-box">
+          <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="nav-search-input" placeholder="Search any topic..." autocomplete="off">
+          <div class="search-drop" id="nav-drop"></div>
+        </div>
+      </div>
+      <div class="avatar-wrap"><div class="avatar">CP</div></div>
+    </nav>
+
+    <main class="home-main">
+      <section class="hero">
+        <div class="hero-badge"><span class="badge-dot"></span>Visual · Interactive · AI-Powered</div>
+        <h1 class="hero-title">Turn any topic into an<br><span class="hero-grad">interactive visual experience</span></h1>
+        <p class="hero-sub">Type any technical concept and watch it come alive — animated diagrams, step-by-step visual lessons, and an AI tutor that answers your questions.</p>
+
+        <div class="hero-search-wrap">
+          <div class="hero-search-box">
+            <svg class="s-ico lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="hero-input" placeholder='Try: "How DNS works" or "What is recursion"...' autocomplete="off">
+            <button id="hero-btn" class="hero-btn">Learn Visually <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <span class="quick-lbl">Try:</span>
+          <button class="q-chip" data-topic="dns">🌐 DNS Resolution</button>
+          <button class="q-chip" data-topic="recursion">🔄 Recursion</button>
+          <button class="q-chip" data-topic="blockchain">⛓️ Blockchain</button>
+          <button class="q-chip" data-topic="ml">🤖 Machine Learning</button>
+        </div>
+      </section>
+
+      <section class="topics-sec">
+        <div class="topics-hdr">
+          <h2 class="sec-title">Explore Topics</h2>
+          <div class="cat-filters">
+            <button class="f-btn active" data-cat="all">All</button>
+            <button class="f-btn" data-cat="networking">Networking</button>
+            <button class="f-btn" data-cat="web">Web Dev</button>
+            <button class="f-btn" data-cat="programming">Programming</button>
+            <button class="f-btn" data-cat="security">Security</button>
+            <button class="f-btn" data-cat="ai">AI &amp; ML</button>
+          </div>
+        </div>
+        <div class="topics-grid" id="topics-grid"></div>
+      </section>
+    </main>
+  </div><!-- /home-screen -->
+
+
+  <!-- ═══════════════════════════════════════
+       LEARNING SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="learn-screen" class="hidden">
+
+    <nav class="learn-nav">
+      <button id="back-btn" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+      <div class="learn-topic-info">
+        <span id="l-icon" class="l-icon"></span>
+        <div>
+          <div id="l-title" class="l-title"></div>
+          <div id="l-sub" class="l-sub"></div>
+        </div>
+      </div>
+      <div id="l-progress-txt" class="l-progress-txt">Step 1 of 5</div>
+      <div class="l-prog-track"><div id="l-prog-fill" class="l-prog-fill"></div></div>
+    </nav>
+
+    <div class="learn-layout">
+
+      <!-- LEFT SIDEBAR: Outline -->
+      <aside class="outline-panel">
+        <div class="outline-top">
+          <div id="ol-icon" class="ol-icon"></div>
+          <div id="ol-name" class="ol-name"></div>
+          <div class="ol-badges">
+            <span id="ol-diff" class="ol-badge"></span>
+            <span id="ol-dur" class="ol-badge"></span>
+          </div>
+        </div>
+        <div id="ol-steps" class="ol-steps"></div>
+        <div id="ol-stats" class="ol-stats"></div>
+      </aside>
+
+      <!-- CENTER: Diagram + Step Card -->
+      <main class="learn-center">
+
+        <div class="diagram-card">
+          <div class="diag-hdr">
+            <span class="diag-lbl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Visual Canvas
+            </span>
+            <span class="diag-hint">Click any node to explore</span>
+          </div>
+          <div class="diag-svg-wrap">
+            <svg id="diag-svg" viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7C3AED"/></marker>
+                <marker id="arr-cyan"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#06B6D4"/></marker>
+                <marker id="arr-green"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#10B981"/></marker>
+                <marker id="arr-amber"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#F59E0B"/></marker>
+                <marker id="arr-pink"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#EC4899"/></marker>
+                <marker id="arr-red"    markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#EF4444"/></marker>
+                <marker id="arr-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#F97316"/></marker>
+                <marker id="arr-gray"   markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6B7280"/></marker>
+              </defs>
+              <g id="g-edges"></g>
+              <g id="g-elabels"></g>
+              <g id="g-nodes"></g>
+              <g id="g-particles"></g>
+            </svg>
+          </div>
+          <!-- Node info tooltip inside diagram -->
+          <div id="node-panel" class="node-panel hidden">
+            <button id="node-panel-close" class="np-close">×</button>
+            <div id="np-icon" class="np-icon"></div>
+            <div id="np-title" class="np-title"></div>
+            <div id="np-desc" class="np-desc"></div>
+          </div>
+        </div><!-- /diagram-card -->
+
+        <!-- Step Card -->
+        <div class="step-area">
+          <div id="step-card" class="step-card">
+            <div class="step-top">
+              <div id="step-tag" class="step-tag">Step 1</div>
+              <div id="step-title" class="step-title">Loading…</div>
+            </div>
+            <div id="step-desc" class="step-desc"></div>
+            <div id="step-fact" class="step-fact"></div>
+          </div>
+          <div class="step-ctrl">
+            <button id="prev-btn" class="snav-btn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M15 18l-6-6 6-6"/></svg>
+              Previous
+            </button>
+            <div id="step-dots" class="step-dots"></div>
+            <button id="next-btn" class="snav-btn next">
+              Next
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </main><!-- /learn-center -->
+
+      <!-- RIGHT SIDEBAR: AI Chat -->
+      <aside class="chat-panel">
+        <div class="chat-hdr">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-name">Conceptify AI</div>
+            <div class="chat-status"><span class="s-dot"></span>Ready to help</div>
+          </div>
+        </div>
+        <div id="chat-msgs" class="chat-msgs">
+          <div class="msg ai"><div class="bubble">👋 Hi! I'm your visual tutor. Ask me anything about this topic!</div><div class="msg-time">Just now</div></div>
+        </div>
+        <div id="chat-sugg" class="chat-sugg"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-in" class="chat-in" placeholder="Ask a question…" autocomplete="off">
+          <button id="chat-send" class="chat-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </aside>
+
+    </div><!-- /learn-layout -->
+  </div><!-- /learn-screen -->
+
+  <!-- Not Found Modal -->
+  <div id="nf-overlay" class="nf-overlay hidden">
+    <div class="nf-card">
+      <div class="nf-ico">🔍</div>
+      <h3 class="nf-title">Visual lesson coming soon!</h3>
+      <p id="nf-desc" class="nf-desc"></p>
+      <div id="nf-sugg" class="nf-sugg"></div>
+      <button id="nf-close" class="nf-close">Explore Available Topics</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+<script src="app.js"></script>
+</body>
+</html>
